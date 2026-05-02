@@ -17,6 +17,24 @@ Spring Boot backend service for The Arsh Films Atelier contact form and email fu
 - Maven 3.6+
 - Gmail account with App Password (for email functionality)
 
+## Email Setup (IMPORTANT)
+
+**Before running the application, you MUST set up Gmail App Password:**
+
+1. Read `EMAIL_SETUP.md` for detailed instructions
+2. Enable 2-Factor Authentication on your Gmail account
+3. Generate an App Password at: https://myaccount.google.com/apppasswords
+4. Update `application-local.properties` or set environment variables
+
+**Quick Setup:**
+```bash
+# Copy environment template
+cp ../.env.example .env
+
+# Edit .env with your Gmail App Password
+# MAIL_PASSWORD=your-16-char-app-password
+```
+
 ## Environment Setup
 
 ### 1. Clone and Setup

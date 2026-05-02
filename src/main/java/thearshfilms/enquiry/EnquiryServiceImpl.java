@@ -33,6 +33,10 @@ public class EnquiryServiceImpl implements EnquiryService {
 
     @Override
     public void sendEnquiryEmail(EnquiryRequest request) {
+        logger.info("Attempting to send enquiry email for: {}", request.getEmail());
+        logger.info("Using from address: {}", fromAddress);
+        logger.info("Using mail host: smtp.gmail.com, port: 587");
+
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
@@ -42,13 +46,14 @@ public class EnquiryServiceImpl implements EnquiryService {
             helper.setSubject("New Enquiry from " + request.getName());
             helper.setText(buildHtmlMessage(request), true);
 
+            logger.info("Sending email to: {}", TO_EMAIL);
             mailSender.send(message);
             logger.info("Enquiry email sent successfully for {}", request.getEmail());
         } catch (MessagingException ex) {
             logger.error("Failed to build enquiry email", ex);
             throw new EmailSendingException("Unable to generate email content", ex);
         } catch (Exception ex) {
-            logger.error("Failed to send enquiry email", ex);
+            logger.error("Failed to send enquiry email for: {}", request.getEmail(), ex);
             throw new EmailSendingException("Unable to send email at this time", ex);
         }
     }
