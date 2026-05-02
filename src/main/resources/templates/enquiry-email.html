@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Enquiry</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6fb;
+      }
+      .email-container {
+        width: 100%;
+        padding: 24px 0;
+      }
+      .email-card {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+        border: 1px solid #e6ebf5;
+      }
+      .header {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        color: #ffffff;
+        padding: 28px 32px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+      .header p {
+        margin: 12px auto 0;
+        color: #d1d5db;
+        font-size: 14px;
+        max-width: 520px;
+      }
+      .content {
+        padding: 32px;
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 16px 0;
+      }
+      .details-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+      }
+      .details-table th,
+      .details-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .details-table th {
+        text-align: left;
+        width: 210px;
+        font-weight: 700;
+        color: #111827;
+        background: #f8fafc;
+      }
+      .details-table td {
+        color: #334155;
+      }
+      .message-block {
+        padding: 22px;
+        border-radius: 14px;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.7;
+        white-space: pre-wrap;
+      }
+      .footer {
+        padding: 24px 32px;
+        text-align: center;
+        color: #64748b;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <div class="email-card">
+        <div class="header">
+          <h1>New Enquiry Received</h1>
+          <p>Someone has reached out through the Arsh Films Atelier contact form. Review the details below.</p>
+        </div>
+        <div class="content">
+          <p class="section-title">Enquiry Summary</p>
+          <table class="details-table">
+            <tr>
+              <th>Name</th>
+              <td th:text="${request.name}">Name</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td th:text="${request.email}">Email</td>
+            </tr>
+            <tr>
+              <th>Phone</th>
+              <td th:text="${request.phone}">Phone</td>
+            </tr>
+            <tr>
+              <th>Guest Count</th>
+              <td th:text="${guestCount}">Guest Count</td>
+            </tr>
+            <tr>
+              <th>Event Location</th>
+              <td th:text="${location}">Location</td>
+            </tr>
+            <tr>
+              <th>Event Date</th>
+              <td th:text="${eventDate}">Event Date</td>
+            </tr>
+            <tr>
+              <th>Services</th>
+              <td th:text="${services}">Services</td>
+            </tr>
+          </table>
+
+          <p class="section-title">Message</p>
+          <div class="message-block" th:text="${messageText}">Message content</div>
+        </div>
+        <div class="footer">
+          <p>Arsh Films Atelier · Contact form notification</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
